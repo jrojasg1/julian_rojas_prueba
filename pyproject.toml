@@ -1,0 +1,32 @@
+[project]
+name = "txn-pipeline"
+version = "1.0.0"
+description = "Vista agregada de transacciones aprobadas por BIN y día, en Parquet."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "polars==1.30.0",
+    "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # tildes y signos del español en textos
+
+[tool.ruff.lint.isort]
+known-first-party = ["txn_pipeline", "conftest"]

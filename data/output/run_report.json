@@ -1,0 +1,81 @@
+{
+  "held": {
+    "approved_amount_cents": 0,
+    "approved_transactions": 0,
+    "ids": [],
+    "reason": "version mas reciente en cuarentena: estado vigente desconocido",
+    "valid_versions": 0
+  },
+  "input": {
+    "blank_lines": 0,
+    "file": "transactions_50k.jsonl",
+    "lines_read": 50000,
+    "sha256": "4018d08aeb5bd69c2bb4196ffd8cf80b6a88147593091d3878c873854731d0ec"
+  },
+  "output": {
+    "date_max": "2024-09-28",
+    "date_min": "2024-04-01",
+    "distinct_bins": 150,
+    "file": "resumen_bin_dia.parquet",
+    "rows": 21529,
+    "sha256": "49b9b60bca0d9c4e17c840716ceb77b3091afb2c624d972a145900c3459f8917"
+  },
+  "pipeline_version": "1.0.0",
+  "processing": {
+    "approved_amount_cents": 1965579524955,
+    "approved_transactions": 42427,
+    "duplicates_removed": 0,
+    "status_counts": {
+      "APPROVED": 42427,
+      "DECLINED": 7031,
+      "ERROR": 542
+    },
+    "unique_transactions": 50000
+  },
+  "quality_checks": [
+    {
+      "detail": "esquema={'bin': String, 'dia': Date, 'cantidad_aprobadas': Int64, 'monto_total_aprobado_cents': Int64, 'monto_total_aprobado': Decimal(precision=18, scale=2)}",
+      "name": "schema_salida",
+      "passed": true
+    },
+    {
+      "detail": "0 llaves (bin, dia) duplicadas",
+      "name": "llave_unica_bin_dia",
+      "passed": true
+    },
+    {
+      "detail": "ninguna columna de la salida admite nulos",
+      "name": "sin_nulos",
+      "passed": true
+    },
+    {
+      "detail": "cantidad_aprobadas > 0 y monto_total_aprobado_cents > 0",
+      "name": "conteos_y_montos_positivos",
+      "passed": true
+    },
+    {
+      "detail": "salida=42427 vs aprobadas_deduplicadas=42427",
+      "name": "cuadre_cantidad",
+      "passed": true
+    },
+    {
+      "detail": "salida=1965579524955 vs aprobadas_deduplicadas=1965579524955",
+      "name": "cuadre_monto_cents",
+      "passed": true
+    },
+    {
+      "detail": "monto_total_aprobado == monto_total_aprobado_cents / 100",
+      "name": "pesos_igual_cents_sobre_100",
+      "passed": true
+    }
+  ],
+  "validation": {
+    "excluded_ratio": 0.0,
+    "max_reject_ratio": 0.01,
+    "quarantine_file": "rejected.jsonl",
+    "reject_ratio": 0.0,
+    "rejected_records": 0,
+    "valid_records": 50000
+  },
+  "warnings": []
+}

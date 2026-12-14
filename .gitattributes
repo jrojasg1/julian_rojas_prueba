@@ -1,0 +1,7 @@
+# Finales de línea LF en todos los sistemas operativos (los hashes no deben
+# depender de core.autocrlf).
+* text=auto eol=lf
+
+# Datos: bytes exactos, sin conversión. El SHA-256 de la entrada queda en el reporte.
+data/input/*.jsonl -text
+*.parquet binary

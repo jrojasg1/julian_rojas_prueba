@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.vscode/
+.idea/
+.html
+
+# Archivos temporales de escritura atómica
+*.tmp
+
+# La cuarentena es una salida operativa de cada ejecución, no un entregable
+data/quarantine/*
+!data/quarantine/.gitkeep
+
+# La entrada real no se versiona: card_holder trae nombres de personas
+data/input/transactions_50k.jsonl
